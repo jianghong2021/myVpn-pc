@@ -1,0 +1,58 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net8.0-windows10.0.17763</TargetFramework>
+		<GenerateSatelliteAssembliesForCore>true</GenerateSatelliteAssembliesForCore>
+		<UseWPF>true</UseWPF>
+		<ApplicationIcon>Resources\myVpn.ico</ApplicationIcon>
+		<ApplicationManifest>app.manifest</ApplicationManifest>
+		<SupportedOSPlatformVersion>7.0</SupportedOSPlatformVersion>
+        <MSBuildTargetsVerbosity>detailed</MSBuildTargetsVerbosity>
+        <ResourceLogging>true</ResourceLogging>
+        <!-- 添加这些诊断属性 -->
+        <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+        <Deterministic>false</Deterministic>
+	</PropertyGroup>
+
+	<ItemGroup>
+	  <None Remove="Resources\icon\connected.png" />
+	  <None Remove="Resources\icon\disconnect.png" />
+	  <None Remove="Resources\myVpn.ico" />
+	  <None Remove="Resources\myVpn1.ico" />
+	  <None Remove="Resources\myVPN.ico" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Hardcodet.Wpf.TaskbarNotification" />
+		<PackageReference Include="Humanizer" />
+		<PackageReference Include="MaterialDesignThemes" />
+		<PackageReference Include="H.NotifyIcon.Wpf" />
+		<PackageReference Include="Newtonsoft.Json" />
+		<PackageReference Include="ReactiveUI.Fody">
+			<TreatAsUsed>true</TreatAsUsed>
+		</PackageReference>
+		<PackageReference Include="ReactiveUI.WPF" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<AdditionalFiles Include="app.manifest" />
+		<Content Include="Resources\myVpn.ico" />
+		<Resource Include="Resources\icon\connected.png" />
+		<Resource Include="Resources\icon\disconnect.png">
+		  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="Resources\myVpn.ico">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="Resources\NotifyIcon1.ico" />
+		<Resource Include="Resources\NotifyIcon2.ico" />
+		<Resource Include="Resources\NotifyIcon3.ico" />
+		<Resource Include="Resources\NotifyIcon4.ico" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\ServiceLib\ServiceLib.csproj" />
+	</ItemGroup>
+
+</Project>
