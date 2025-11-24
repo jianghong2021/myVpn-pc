@@ -398,6 +398,7 @@ public class MainWindowViewModel : MyReactiveObject
         {
             return ResUI.OperationFailed;
         }
+        
         await SQLiteHelper.Instance.DeleteAllAsync<ProfileItem>();
         var ret = await ConfigHandler.AddBatchServers(_config, link, _config.SubIndexId, false);
         if (ret > 0)

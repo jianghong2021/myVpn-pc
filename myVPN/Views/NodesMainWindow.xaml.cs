@@ -1,22 +1,9 @@
-using System;
-using System.Collections.Generic;
-using System.Drawing;
-using System.Linq;
-using System.Numerics;
-using System.Reflection;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media.Imaging;
 using myVPN.api;
 using myVPN.Common;
 using myVPN.Manager;
 using myVPN.ViewModels;
-using ServiceLib.Helper;
-using ServiceLib.Models;
-using static System.Runtime.InteropServices.JavaScript.JSType;
-using static MaterialDesignThemes.Wpf.Theme.ToolBar;
 
 namespace myVPN.Views;
 
@@ -416,7 +403,7 @@ public partial class NodesMainWindow : Window
     private void TabChange(object sender, EventArgs e) {
         var index = ((TabControl)sender).SelectedIndex;
         var now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
-        if(index != 1 || appModel.LastRefreshNodes == 0 || now - appModel.LastRefreshNodes < 60 * 30)
+        if(index != 1 || appModel.LastRefreshNodes == 0 || now - appModel.LastRefreshNodes < 60 * 1)
         {
             return;
         }

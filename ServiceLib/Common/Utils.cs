@@ -714,6 +714,13 @@ public class Utils
         return string.Empty;
     }
 
+    public static string GetServerId(ProfileItem profile)
+    {
+        
+        var id = string.Format("{0}-{1}",profile.ConfigType.ToString(),profile.Remarks);
+        return Base64Encode(id).Replace("=","e").Replace("+", "p");
+    }
+
     public static bool IsGuidByParse(string strSrc)
     {
         return Guid.TryParse(strSrc, out _);

@@ -1058,7 +1058,7 @@ public static class ConfigHandler
         var maxSort = -1;
         if (profileItem.IndexId.IsNullOrEmpty())
         {
-            profileItem.IndexId = Utils.GetGuid(false);
+            profileItem.IndexId = Utils.GetServerId(profileItem);
             maxSort = ProfileExManager.Instance.GetMaxSort();
         }
         if (!toFile && maxSort < 0)

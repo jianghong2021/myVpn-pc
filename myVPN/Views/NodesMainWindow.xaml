@@ -76,10 +76,7 @@
 
         </TabControl>
         <!-- 任务栏图标 -->
-        <tb:TaskbarIcon x:Name="myNotifyIcon"
-IconSource="/Resources/NotifyIcon1.ico"
-ToolTipText="MyVPN">
-
+        <tb:TaskbarIcon x:Name="myNotifyIcon" IconSource="/Resources/NotifyIcon1.ico" ToolTipText="MyVPN" TrayLeftMouseDoubleClick="MenuItem_Click_1">
             <!-- 右键菜单 -->
             <tb:TaskbarIcon.ContextMenu>
                 <ContextMenu>
