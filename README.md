@@ -8,3 +8,6 @@ C#,WPF
 - [x] 账号登录
 - [x] 节点选择
 - [ ] 套餐购买
+
+### 截屏
+![screenshot1](./screen-home.jpg)
